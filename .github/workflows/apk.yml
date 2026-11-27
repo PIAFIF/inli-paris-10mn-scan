@@ -1,0 +1,70 @@
+name: APK Android
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Dépendances et appli web
+        run: |
+          npm ci
+          npm run build
+
+      - name: Projet Android
+        run: |
+          npx cap add android
+          npx capacitor-assets generate --android \
+            --iconBackgroundColor '#171e19' --iconBackgroundColorDark '#171e19' \
+            --splashBackgroundColor '#171e19' --splashBackgroundColorDark '#171e19'
+          # Portrait uniquement
+          sed -i 's/<activity/<activity android:screenOrientation="portrait"/' android/app/src/main/AndroidManifest.xml
+          # Numéro de version = numéro de build
+          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.0.${{ github.run_number }}\"/" android/app/build.gradle
+          npx cap sync android
+
+      - name: Compilation
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Signature
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/zipalign" -f -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          "$BT/apksigner" sign --ks signing/trot.keystore --ks-pass pass:trotcontrol \
+            --ks-key-alias trot --key-pass pass:trotcontrol --out Trot.apk aligned.apk
+          "$BT/apksigner" verify Trot.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Trot-apk
+          path: Trot.apk
+
+      - name: Publication
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Trot 1.0.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          files: Trot.apk
+          body: |
+            Appli Android de pilotage de la trottinette.
+            Téléchargez **Trot.apk** depuis le téléphone, ouvrez-le et autorisez l'installation.

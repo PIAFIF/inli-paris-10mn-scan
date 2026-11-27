@@ -1,0 +1,16 @@
+{
+  "appId": "fr.trot.control",
+  "appName": "Trot",
+  "webDir": "www",
+  "android": { "backgroundColor": "#171e19" },
+  "plugins": {
+    "BluetoothLe": {
+      "displayStrings": {
+        "scanning": "Recherche…",
+        "cancel": "Annuler",
+        "availableDevices": "Trottinettes à proximité",
+        "noDeviceFound": "Aucune trottinette trouvée"
+      }
+    }
+  }
+}

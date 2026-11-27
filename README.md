@@ -1,0 +1,26 @@
+# Trot : pilotage Bluetooth de la trottinette
+
+Appli Android (Capacitor) qui remplace l'appli Vicont : état en direct, verrouillage,
+mode de démarrage, régulateur, bip, protégée par un code d'accès.
+
+## Installer l'APK
+Chaque push compile l'APK dans GitHub Actions (workflow « APK Android »).
+Le fichier `Trot.apk` se trouve dans **Releases** (dernière version) et dans les artefacts du build.
+
+## Code d'accès
+- Demandé à la première ouverture (4 à 6 chiffres), puis à chaque retour dans l'appli
+  après le délai choisi dans les réglages.
+- Stocké sous forme d'empreinte PBKDF2-SHA256 salée. Après 5 erreurs, attente de 30 s qui double à chaque erreur.
+- Limite : la trottinette n'a pas de mot de passe Bluetooth. Le code protège l'appli. « Garer et verrouiller »
+  laisse la trottinette en mode sécurité.
+
+## Développer
+```
+npm install
+npm run build                    # génère www/app.js et les polices
+python3 -m http.server -d www    # puis http://localhost:8000/?demo (trottinette simulée)
+```
+
+## Protocole
+Voir `src/protocol.js`. Trame `FA AF A5 5A | code | longueur | données | somme`.
+Démarrage : `1` = direct, `2` = au pied (inversé par rapport à la première version).

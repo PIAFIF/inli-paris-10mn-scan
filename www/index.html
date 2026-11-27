@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171e19">
+  <title>Trot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== Écran du code d'accès ========== -->
+  <section id="gate" class="gate" aria-live="polite">
+    <div class="orb orb-sage"></div>
+    <div class="orb orb-blue"></div>
+    <div class="gate-inner">
+      <p class="eyebrow" id="gate-eyebrow">Accès protégé</p>
+      <h1 class="display gate-title">
+        <span id="gate-l1">Code</span><br>
+        <span class="text-outline" id="gate-l2">d'accès</span>
+      </h1>
+      <p class="gate-hint" id="gate-hint">Saisissez votre code pour piloter la trottinette.</p>
+      <div class="pin-dots" id="pin-dots"></div>
+      <div class="keypad" id="keypad">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button data-k="cancel" class="key-text" id="key-cancel" aria-label="Annuler">&nbsp;</button>
+        <button data-k="0">0</button>
+        <button data-k="del" class="key-text" aria-label="Effacer">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6h11v12H9l-6-6z"/><path d="M12 10l4 4M16 10l-4 4"/></svg>
+        </button>
+      </div>
+      <button class="link-btn" id="gate-ok" hidden>Valider</button>
+    </div>
+  </section>
+
+  <!-- ========== Navigation ========== -->
+  <nav class="nav">
+    <span class="logo">TROT</span>
+    <div class="nav-right">
+      <span class="nav-status"><i class="dot" id="nav-dot"></i><span id="nav-status">Hors ligne</span></span>
+      <button class="nav-btn" id="open-settings" aria-label="Réglages">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <main id="app" inert>
+
+    <!-- Hero : vitesse en direct -->
+    <section class="hero">
+      <div class="orb orb-sage"></div>
+      <div class="orb orb-blue"></div>
+      <div class="hero-top reveal">
+        <p class="eyebrow" id="device-name">Aucune trottinette</p>
+      </div>
+      <h1 class="display hero-speed reveal">
+        <span id="speed">0.0</span><br>
+        <span class="text-outline">km/h</span>
+      </h1>
+      <div class="hero-bottom reveal">
+        <dl class="hero-meta">
+          <div><dt>Batterie</dt><dd id="battery">—</dd></div>
+          <div><dt>Tension</dt><dd id="voltage">—</dd></div>
+          <div><dt>Contrôleur</dt><dd id="temperature">—</dd></div>
+        </dl>
+        <button class="round-btn" id="connect" aria-label="Connecter la trottinette">
+          <span id="connect-label">Connecter</span>
+        </button>
+      </div>
+      <div class="battery-bar"><i id="battery-bar"></i></div>
+    </section>
+
+    <!-- Contrôles -->
+    <section class="light">
+      <h2 class="display section-title reveal">Contrôle</h2>
+      <p class="section-note reveal" id="control-note">Connectez la trottinette pour activer les commandes.</p>
+
+      <div class="lock-card reveal" id="lock-card">
+        <div class="lock-state">
+          <span class="label">Sécurité</span>
+          <strong class="display" id="lock-state">—</strong>
+        </div>
+        <button class="lock-btn" id="lock-toggle" disabled>
+          <span class="lock-btn-mask"></span>
+          <span class="lock-btn-text" id="lock-toggle-text">Verrouiller</span>
+        </button>
+      </div>
+
+      <div class="control reveal">
+        <div class="control-head">
+          <span class="label">Mode de démarrage</span>
+          <span class="control-value" id="start-value">—</span>
+        </div>
+        <div class="segmented" id="start-mode" role="radiogroup">
+          <button role="radio" data-mode="direct" disabled>
+            <b class="display">Direct</b>
+            <small>Accélère dès la poignée</small>
+          </button>
+          <button role="radio" data-mode="kick" disabled>
+            <b class="display">Au pied</b>
+            <small>Pousser avant d'accélérer</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="control-row reveal">
+        <button class="tile" id="cruise" disabled aria-pressed="false">
+          <span class="label">Régulateur</span>
+          <b class="display" id="cruise-state">—</b>
+          <span class="switch"><i></i></span>
+        </button>
+        <button class="tile" id="find" disabled>
+          <span class="label">Retrouver</span>
+          <b class="display">Bip</b>
+          <span class="tile-arrow">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Statistiques -->
+    <section class="dark stats">
+      <div class="stats-figure reveal">
+        <div class="stats-square"></div>
+        <div class="stats-big">
+          <span class="label sage">Trajet</span>
+          <strong class="display" id="trip">—</strong>
+        </div>
+      </div>
+      <div class="stats-list reveal">
+        <span class="label sage">Compteurs</span>
+        <h3 class="display">La route,<br>en chiffres.</h3>
+        <dl>
+          <div><dt>Total</dt><dd id="total">—</dd></div>
+          <div><dt>Rapport</dt><dd id="gear">—</dd></div>
+          <div><dt>Protocole</dt><dd id="convention">—</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Journal -->
+    <section class="grey">
+      <div class="log-head reveal">
+        <span class="label taupe">Journal Bluetooth</span>
+        <button class="line-link" id="copy-log">Copier</button>
+      </div>
+      <pre class="log reveal" id="log"></pre>
+    </section>
+
+    <!-- Pied de page -->
+    <footer class="footer">
+      <h2 class="display footer-title">Bonne<br><span class="text-outline">route.</span></h2>
+      <button class="footer-link" id="park" disabled>Garer et verrouiller</button>
+      <div class="footer-bottom">
+        <span>Trot · v1.0</span>
+        <button class="footer-mini" id="lock-app">Verrouiller l'appli</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========== Réglages ========== -->
+  <div class="sheet" id="settings" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel" role="dialog" aria-labelledby="settings-title">
+      <div class="sheet-head">
+        <h2 class="display" id="settings-title">Réglages</h2>
+        <button class="nav-btn" data-close aria-label="Fermer">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <ul class="capabilities">
+        <li><button id="change-pin">Changer le code d'accès</button></li>
+        <li class="setting">
+          <label for="relock">Redemander le code après</label>
+          <select id="relock">
+            <option value="0">Immédiatement</option>
+            <option value="60">1 minute</option>
+            <option value="300">5 minutes</option>
+            <option value="1800">30 minutes</option>
+          </select>
+        </li>
+        <li class="setting">
+          <label for="invert-start">Inverser Direct / Au pied</label>
+          <input type="checkbox" id="invert-start" class="check">
+        </li>
+        <li><button id="pick-any">Choisir un autre appareil</button></li>
+        <li><button id="forget-device">Oublier la trottinette</button></li>
+        <li><button id="remove-pin" class="danger">Supprimer le code d'accès</button></li>
+      </ul>
+
+      <p class="sheet-note">
+        <em>Le code protège l'appli</em>, pas la puce Bluetooth de la trottinette, qui n'a pas de mot de passe.
+        Pour la garer en sécurité, utilisez <em>« Garer et verrouiller »</em> : elle reste en mode sécurité
+        et seule une appli connectée peut la déverrouiller.
+      </p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
