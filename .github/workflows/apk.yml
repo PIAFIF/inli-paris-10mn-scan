@@ -2,6 +2,9 @@ name: APK Android
 
 on:
   push:
+    paths-ignore:
+      - 'scanner/**'
+      - '.github/workflows/scan-apk.yml'
   workflow_dispatch:
 
 permissions:

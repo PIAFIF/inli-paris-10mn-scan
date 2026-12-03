@@ -1,0 +1,8 @@
+<resources>
+    <color name="brand">#7FAFFF</color>
+    <color name="brand_container">#1E3354</color>
+    <color name="bg">#0F1318</color>
+    <color name="surface">#1A2028</color>
+    <color name="text">#EEF1F6</color>
+    <color name="text_muted">#9AA4B2</color>
+</resources>

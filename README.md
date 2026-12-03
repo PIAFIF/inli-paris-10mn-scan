@@ -24,3 +24,17 @@ python3 -m http.server -d www    # puis http://localhost:8000/?demo (trottinette
 ## Protocole
 Voir `src/protocol.js`. Trame `FA AF A5 5A | code | longueur | données | somme`.
 Démarrage : `1` = direct, `2` = au pied (inversé par rapport à la première version).
+
+---
+
+# Scan PDF : scanner des documents en PDF
+
+Appli Android native (Kotlin) dans `scanner/`.
+
+- **Scanner** : scanner de documents Google (ML Kit). Détection et recadrage automatiques des bords,
+  filtres (couleur, noir et blanc), plusieurs pages, import depuis la galerie possible. Résultat : un PDF.
+- **Photos → PDF** : choisir des photos de la galerie, une photo par page A4 (fonctionne sans les services Google).
+- Liste des PDF avec miniature : ouvrir, partager, enregistrer dans un dossier (Téléchargements, Drive…), renommer, supprimer.
+
+L'APK `ScanPDF.apk` est compilé par le workflow « APK Scan PDF » et publié dans **Releases** (`scan-v1.0.N`).
+Android 8 minimum. Le scanner nécessite les services Google Play (module téléchargé à la première utilisation).

@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Scan PDF</string>
+    <string name="scan">Scanner</string>
+    <string name="photos">Photos → PDF</string>
+    <string name="empty">Aucun document.\n\n« Scanner » : photographiez une ou plusieurs pages, les bords sont détectés et recadrés automatiquement.\n\n« Photos → PDF » : choisissez des photos de la galerie.</string>
+    <string name="open">Ouvrir</string>
+    <string name="share">Partager</string>
+    <string name="save">Enregistrer dans…</string>
+    <string name="rename">Renommer</string>
+    <string name="delete">Supprimer</string>
+    <string name="cancel">Annuler</string>
+    <string name="ok">OK</string>
+</resources>
