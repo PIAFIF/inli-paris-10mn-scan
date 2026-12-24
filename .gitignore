@@ -3,3 +3,6 @@ android/
 www/app.js
 www/fonts/
 *.apk
+*.keystore
+*.jks
+*.p12

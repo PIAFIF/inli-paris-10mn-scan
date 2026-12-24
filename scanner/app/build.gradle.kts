@@ -19,10 +19,12 @@ android {
 
     signingConfigs {
         create("release") {
-            storeFile = rootProject.file("signing/scan.keystore")
-            storePassword = "scanpdf123"
+            // Clé fournie par la compilation GitHub (secret SCAN_SIGNATURE), jamais dans le dépôt.
+            storeFile = System.getenv("SCAN_KS")?.let { file(it) }
+            storeType = "PKCS12"
+            storePassword = System.getenv("SCAN_KS_PASS")
             keyAlias = "scan"
-            keyPassword = "scanpdf123"
+            keyPassword = System.getenv("SCAN_KS_PASS")
         }
     }
 

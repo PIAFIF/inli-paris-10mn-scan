@@ -26,10 +26,18 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
+      # Secret SCAN_SIGNATURE : « mot de passe:clé PKCS12 en base64 ».
       - name: Compilation
+        env:
+          SCAN_SIGNATURE: ${{ secrets.SCAN_SIGNATURE }}
         run: |
+          if [ -z "$SCAN_SIGNATURE" ]; then echo "::error::Le secret SCAN_SIGNATURE manque (Settings > Secrets and variables > Actions)."; exit 1; fi
+          export SCAN_KS_PASS="${SCAN_SIGNATURE%%:*}" SCAN_KS="$RUNNER_TEMP/scan.p12"
+          echo "::add-mask::$SCAN_KS_PASS"
+          trap 'rm -f "$SCAN_KS"' EXIT
+          printf '%s' "${SCAN_SIGNATURE#*:}" | base64 -d > "$SCAN_KS"
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleRelease --no-daemon --no-configuration-cache
           cp app/build/outputs/apk/release/app-release.apk ScanPDF.apk
 
       - uses: actions/upload-artifact@v4
